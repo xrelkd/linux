@@ -620,6 +620,11 @@ EXPORT_SYMBOL(vpanic);
 /* Identical to vpanic(), except it takes variadic arguments instead of va_list */
 void panic(const char *fmt, ...)
 {
+	printk(KERN_EMERG "############################################\n");
+	printk(KERN_EMERG "Oops! The Kernel is taking a nap. ( - . - ) zZZ\n");
+	printk(KERN_EMERG "Have you tried turning it off and on again?\n");
+	printk(KERN_EMERG "############################################\n");
+
 	va_list args;
 
 	va_start(args, fmt);
